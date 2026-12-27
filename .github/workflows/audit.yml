@@ -65,8 +65,10 @@ jobs:
           python-version: '3.12'
           enable-cache: true
           cache-dependency-glob: ./backend/uv.lock
+      # CVE-2026-137940 (Pillow ImageMath crash): no fixed release yet, and the app
+      # never uses ImageMath. Remove the ignore as soon as a fixed Pillow is out.
       - name: Audit (locked runtime dependencies, fails on any known vulnerability)
         working-directory: ./backend
         run: |
           uv export --frozen --no-dev --no-emit-project --no-hashes -o "$RUNNER_TEMP/requirements.txt"
-          uvx pip-audit==2.10.1 -r "$RUNNER_TEMP/requirements.txt" --no-deps --disable-pip
+          uvx pip-audit==2.10.1 -r "$RUNNER_TEMP/requirements.txt" --no-deps --disable-pip --ignore-vuln CVE-2026-137940
