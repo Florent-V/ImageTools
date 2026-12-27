@@ -10,3 +10,12 @@ overrides:
   "@tiptap/pm": "^3.31.4"
   # Same optional-peer cycle (prosemirror-state <-> prosemirror-view), fixed in 1.42.3.
   "prosemirror-view": "^1.42.3"
+  # GHSA tar advisories: fixed only in 8.x, @mapbox/node-pre-gyp (via @vercel/nft) still asks ^7.
+  # tar 8 has no streams API, so node-pre-gyp install/package commands would fail; nothing here runs them.
+  # Remove once node-pre-gyp accepts tar 8.
+  "@mapbox/node-pre-gyp>tar": "^8.0.2"
+  # readdir-glob 3 (via archiver 8) asks minimatch ^10, fixed only in 11. It only uses `Minimatch`.
+  # Remove once archiver moves to readdir-glob >=4.
+  "readdir-glob>minimatch": "^11.0.8"
+  # eslint-plugin-import-x also accepts minimatch 11 but kept the vulnerable 10.x.
+  "eslint-plugin-import-x>minimatch": "^11.0.12"
