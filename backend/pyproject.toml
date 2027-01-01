@@ -3,14 +3,14 @@ name = "imagetools-backend"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.168.3",
+    "fastapi>=0.168.4",
     "uvicorn[standard]>=0.54.0",
     "pydantic>=2.9",
     "pydantic-settings>=2.16.4",
     "python-multipart>=0.0.37",
     "pillow>=13.0",
     "pyjwt[crypto]>=2.15.1",
-    "authlib>=1.9.12",
+    "authlib>=1.10.0",
     "httpx>=0.29.0",
 ]
 
